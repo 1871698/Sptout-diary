@@ -1,8 +1,8 @@
-# 一盆四季微信云开发初始化
+# 芽记微信云开发初始化
 
 ## 部署
 
-1. 使用一盆四季自己的正式小程序 AppID，在微信开发者工具开通云开发，确认这个 AppID 已关联目标云环境。现有配置里的 touristappid 只用于本地演示。不要复用其他项目的 AppID。
+1. 使用芽记自己的正式小程序 AppID，在微信开发者工具开通云开发，确认这个 AppID 已关联目标云环境。现有配置里的 touristappid 只用于本地演示。不要复用其他项目的 AppID。
 2. 将 AppID 写入项目根目录 project.config.json 和 src/manifest.json 的 mp-weixin.appid。将云环境 ID 写入 src/config/cloud.ts 的 cloudEnvironmentId。AppID 和环境 ID 都是标识，无需配置 AppSecret、SecretId 或 SecretKey。
 3. 使用云开发的文档数据库创建下列七个集合。给每个集合设置 cloudfunctions/client-data-rules.json 中的自定义规则，禁止客户端直接读写。云存储也应用同一份规则。云函数权限只允许已登录用户调用，并关闭环境的匿名访问。请先设置规则，再上传照片或录入真实数据。
 4. 用 pnpm run build:mp-weixin 构建。在开发者工具中导入 sprout-diary **项目根目录**，根目录的 project.config.json 已同时指向构建产物和云函数目录。确认开发者工具选中的云环境与应用配置相同。右键 cloudfunctions/sproutDiary，选择上传并部署（云端安装依赖）。

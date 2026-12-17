@@ -54,18 +54,12 @@ export const uiAssets = {
   },
 } as const
 
-const plantPreviewFiles = [
-  { name: '龟背竹', file: 'guibeizhu.jpg' }, { name: '琴叶榕', file: 'qinyerong.jpg' },
-  { name: '圆叶竹芋', file: 'yuanyezhuyu.jpg' }, { name: '绿萝', file: 'lvluo.jpg' },
-  { name: '虎皮兰', file: 'hupilan.jpg' }, { name: '白掌', file: 'baizhang.jpg' },
-  { name: '心叶蔓绿绒', file: 'xinyemanlvrong.jpg' }, { name: '吊兰', file: 'diaolan.jpg' },
-  { name: '金钱树', file: 'jinqianshu.jpg' }, { name: '文竹', file: 'wenzhu.jpg' },
-  { name: '蝴蝶兰', file: 'hudielan.jpg' }, { name: '玉树', file: 'yushu.jpg' },
-  { name: '拟石莲花', file: 'nishilianhua.jpg' }, { name: '生石花', file: 'shengshihua.jpg' },
-  { name: '长寿花', file: 'changshouhua.jpg' },
+const plantPreviewNames = [
+  '龟背竹', '琴叶榕', '圆叶竹芋', '绿萝', '虎皮兰', '白掌', '心叶蔓绿绒', '吊兰',
+  '金钱树', '文竹', '蝴蝶兰', '玉树', '拟石莲花', '生石花', '长寿花',
 ]
 
-export const plantPreviewPhotos = plantPreviewFiles.map(photo => ({
-  name: photo.name,
-  src: root + '/plants/pothos/' + photo.file,
+export const plantPreviewPhotos = plantPreviewNames.map(name => ({
+  name,
+  src: root + '/plants/pothos/' + name + '.jpg',
 }))

@@ -35,7 +35,7 @@ function fail() {
 
 <style scoped lang="scss">
 @use '../styles/tokens' as t;
-.photo { position: relative; overflow: hidden; width: 100%; background: var(--sprout-surface-soft); border-radius: t.$photo-radius; }
+.photo { position: relative; overflow: hidden; width: 100%; background: var(--sprout-surface-soft); border-radius: t.$button-radius; }
 .photo--square { height: 0; padding-bottom: 100%; }
 .photo--cover { height: 0; padding-bottom: 75%; }
 .photo--thumbnail { width: 56px; height: 56px; flex: none; }

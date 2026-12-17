@@ -4,16 +4,16 @@
       "path": "pages/today/index",
       "style": {
         "navigationBarTitleText": "今日",
-        "navigationBarBackgroundColor": "#FBF4EF",
-        "navigationBarTextStyle": "black"
+        "navigationBarBackgroundColor": "#193d24",
+        "navigationBarTextStyle": "white"
       }
     },
     {
       "path": "pages/plants/index",
       "style": {
         "navigationBarTitleText": "植物",
-        "navigationBarBackgroundColor": "#FBF4EF",
-        "navigationBarTextStyle": "black"
+        "navigationBarBackgroundColor": "#193d24",
+        "navigationBarTextStyle": "white"
       }
     },
     {
@@ -68,37 +68,29 @@
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarBackgroundColor": "#FBF4EF",
-    "backgroundColor": "#FBF4EF"
+    "navigationBarBackgroundColor": "#F7F5ED",
+    "backgroundColor": "#F7F5ED"
   },
   "tabBar": {
-    "color": "#6F5F60",
-    "selectedColor": "#AD443D",
-    "backgroundColor": "#FFFDFB",
+    "color": "#526359",
+    "selectedColor": "#315C46",
+    "backgroundColor": "#FFFFFF",
     "list": [
       {
         "pagePath": "pages/today/index",
-        "text": "今日",
-        "iconPath": "static/assets/tabs/today-muted.png",
-        "selectedIconPath": "static/assets/tabs/today-active.png"
+        "text": "今日"
       },
       {
         "pagePath": "pages/plants/index",
-        "text": "植物",
-        "iconPath": "static/assets/tabs/plants-muted.png",
-        "selectedIconPath": "static/assets/tabs/plants-active.png"
+        "text": "植物"
       },
       {
         "pagePath": "pages/calendar/index",
-        "text": "日历",
-        "iconPath": "static/assets/tabs/calendar-muted.png",
-        "selectedIconPath": "static/assets/tabs/calendar-active.png"
+        "text": "日历"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的",
-        "iconPath": "static/assets/tabs/profile-muted.png",
-        "selectedIconPath": "static/assets/tabs/profile-active.png"
+        "text": "我的"
       }
     ]
   }

@@ -5,9 +5,7 @@
   min-height: 100vh;
   color: var(--sprout-text);
   background: var(--sprout-bg);
-  font: 16px/1.55 "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
+  font: 16px/1.5 system-ui, sans-serif;
 }
 
 .sprout-theme--dark { @include t.dark; }

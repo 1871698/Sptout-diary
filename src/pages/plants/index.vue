@@ -1,96 +1,67 @@
 <template>
-  <view class="sprout-theme plants" :class="{ 'sprout-theme--dark': diary.data.dark }">
-    <view v-if="diary.initialLoading" class="plants-state">
-      <EmptyState title="正在读取植物档案…" state="loading" />
+  <view class="sprout-theme sprout-page botanical" :class="{ 'sprout-theme--dark': diary.data.dark }">
+    <view class="botanical-heading">
+      <text class="botanical-title">MY PLANT</text>
+      <text class="muted">我的植物</text>
+      <button v-if="!diary.initialLoading && !diary.loadError" class="botanical-add"
+        aria-label="添加植物" @tap="openPage('plant-form')">＋</button>
+      <image class="botanical-leaves" :src="uiAssets.homeDecoration.silverDollar" mode="aspectFit" aria-hidden="true" />
     </view>
-    <view v-else-if="diary.loadError" class="plants-state">
-      <EmptyState title="无法读取植物档案" state="error" action-label="重试" @action="diary.reload" />
-    </view>
-    <view v-else class="plants-content">
-      <view class="plants-top">
-        <view class="plants-heading">
-          <view class="plants-heading__copy">
-            <text class="plants-title">我的植物</text>
-            <text class="plants-subtitle">{{ archived ? '已归档 ' + archivedCount + ' 株 · 在养 ' + activeCount + ' 株' : '在养 ' + activeCount + ' 株 · 归档 ' + archivedCount + ' 株' }}</text>
-          </view>
-          <button class="mode-pill" :aria-label="archived ? '返回在养植物' : '查看已归档植物'" @tap="setArchived(!archived)">
-            {{ archived ? '返回在养' : '归档' }}
-          </button>
+    <view v-if="diary.initialLoading"><EmptyState title="正在读取植物档案…" state="loading" /></view>
+    <view v-if="diary.loadError && !diary.initialLoading"><EmptyState title="无法读取植物档案" state="error" action-label="重试" @action="diary.reload" /></view>
+    <view v-if="!diary.initialLoading && !diary.loadError" class="sheet">
+      <view class="botanical-search">
+        <image :src="uiAssets.icons.search" mode="aspectFit" class="botanical-icon" aria-hidden="true" />
+        <input v-model="search" placeholder="Search your plants" aria-label="搜索植物名称、学名或分类" confirm-type="search" />
+        <button v-if="search" class="botanical-clear" aria-label="清空搜索" @tap="search = ''">清空</button>
+      </view>
+      <scroll-view scroll-x class="botanical-scroll">
+        <view class="botanical-filters">
+          <button v-for="option in locations" :key="option" class="botanical-chip" :class="{ 'is-selected': location === option }"
+            :aria-pressed="location === option" @tap="location = option">{{ option || '全部' }}</button>
         </view>
-
-        <view class="soft-card summary-card">
-          <view class="summary-copy">
-            <text class="summary-label">{{ archived ? '已归档' : '已收录' }}</text>
-            <view class="summary-count">
-              <text class="summary-number">{{ collection.length }}</text>
-              <text class="summary-unit">株</text>
-            </view>
-            <text class="summary-sub">{{ summarySub }}</text>
-            <button v-if="!archived" class="summary-cta" @tap="openPage('plant-form')">＋ 添加植物</button>
+      </scroll-view>
+      <view v-if="!filtered.length">
+        <EmptyState :title="collection.length ? '没有符合条件的植物' : archived ? '还没有归档植物' : '还没有植物'"
+          :action-label="collection.length ? '清除筛选' : archived ? undefined : '添加植物'" @action="emptyAction" />
+      </view>
+      <view v-if="filtered.length" class="collection" :class="{ 'collection--list': compact }">
+        <view v-for="plant in filtered" :key="plant.id" class="botanical-card" role="button"
+          :aria-label="'查看' + plant.name" @tap="openPage('detail', plant.id)">
+          <view class="botanical-media" :class="{ 'botanical-media--empty': !plant.coverImage }">
+            <PlantPhoto v-if="plant.coverImage" :src="plant.coverImage" :alt="plant.name" fit="aspectFit" />
+            <image v-else :src="uiAssets.icons.leaf" class="botanical-placeholder" mode="aspectFit" aria-hidden="true" />
           </view>
-          <view class="summary-photo">
-            <PlantPhoto v-if="summaryPhoto" :src="summaryPhoto" alt="植物照片" ratio="square" />
-            <image v-else class="summary-photo__fallback" :src="uiAssets.icons.leaf" mode="aspectFit" aria-hidden="true" />
+          <view class="botanical-info">
+            <text class="botanical-name">{{ plant.name }}</text>
+            <view class="botanical-care">
+              <image class="botanical-icon" :src="uiAssets.icons.calendar" mode="aspectFit" aria-hidden="true" />
+              <view class="botanical-care-copy">
+                <text>{{ archived ? '已归档' : care.get(plant.id)?.label || (planStates.get(plant.id) || '未设置计划') }}</text>
+                <text v-if="!archived && care.get(plant.id)" class="muted">{{ care.get(plant.id)?.date }} 到期 · {{ care.get(plant.id)?.status }}</text>
+              </view>
+            </view>
           </view>
         </view>
       </view>
-
-      <view class="plants-body">
-        <view class="plants-search">
-          <image class="search-icon" :src="uiAssets.icons.search" mode="aspectFit" aria-hidden="true" />
-          <input v-model="search" placeholder="搜索植物名称、学名或分类" aria-label="搜索植物" confirm-type="search" />
-          <button v-if="search" class="search-clear" aria-label="清空搜索" @tap="search = ''">清空</button>
+      <view class="row botanical-actions">
+        <text class="muted">{{ archived ? '已归档' : '在养植物' }} · {{ filtered.length }} 株</text>
+        <view class="botanical-controls">
+          <CareActionButton :label="archived ? '查看在养' : '查看归档'" variant="secondary" @press="setArchived(!archived)" />
+          <CareActionButton :label="compact ? '切换网格' : '切换列表'" variant="secondary" @press="compact = !compact" />
         </view>
-
-        <scroll-view scroll-x class="locations-scroll">
-          <view class="locations">
-            <button v-for="option in locations" :key="option" class="location-chip" :class="{ 'location-chip--selected': location === option }"
-              :aria-pressed="location === option" @tap="location = option">{{ option || '全部' }}</button>
-          </view>
-        </scroll-view>
-
-        <view class="collection-bar">
-          <text class="collection-count">{{ archived ? '已归档' : '在养' }} · {{ filtered.length }} 株</text>
-          <button class="view-toggle" @tap="compact = !compact">{{ compact ? '切换网格' : '切换列表' }}</button>
-        </view>
-
-        <EmptyState v-if="!filtered.length" :title="collection.length ? '没有符合条件的植物' : archived ? '还没有归档植物' : '还没有植物'"
-          :action-label="collection.length ? '清除筛选' : archived ? undefined : '添加植物'" @action="emptyAction" />
-
-        <view v-if="filtered.length" class="collection" :class="{ 'collection--list': compact }">
-          <view v-for="plant in filtered" :key="plant.id" class="plant-card" role="button"
-            :aria-label="'查看' + plant.name + '的植物档案'" @tap="openPage('detail', plant.id)">
-            <view class="plant-card__media">
-              <PlantPhoto v-if="plant.coverImage" :src="plant.coverImage" :alt="plant.name" ratio="square" />
-              <image v-else class="plant-card__placeholder" :src="uiAssets.icons.leaf" mode="aspectFit" aria-hidden="true" />
-            </view>
-            <view class="plant-card__info">
-              <text class="plant-card__name">{{ plant.name }}</text>
-              <text v-if="plant.scientificName" class="plant-card__latin">{{ plant.scientificName }}</text>
-              <view class="plant-card__care">
-                <view class="plant-card__task-line">
-                  <view class="plant-card__dot" :class="{ 'plant-card__dot--late': care.get(plant.id)?.status === '已逾期' }" />
-                  <text class="plant-card__task">{{ archived ? '已归档' : care.get(plant.id)?.label || planStates.get(plant.id) || '未设置计划' }}</text>
-                </view>
-                <text v-if="!archived && care.get(plant.id)" class="plant-card__status" :class="{ 'plant-card__status--late': care.get(plant.id)?.status === '已逾期' }">
-                  {{ care.get(plant.id)?.date }} · {{ care.get(plant.id)?.status }}
-                </text>
+      </view>
+      <view class="botanical-preview">
+        <CareActionButton :label="showPreview ? '收起素材预览' : '查看植物素材预览'" variant="secondary"
+          @press="showPreview = !showPreview" />
+        <view v-if="showPreview" class="preview-content">
+          <text class="muted">本地植物照片 · 素材预览</text>
+          <view class="collection">
+            <view v-for="photo in previewPhotos" :key="photo.src" class="botanical-card" :class="{ 'botanical-card--cutout': photo.cutout }">
+              <view class="botanical-media">
+                <image :src="photo.src" :aria-label="photo.name" mode="aspectFit" lazy-load class="preview-photo" />
               </view>
-            </view>
-          </view>
-        </view>
-
-        <view class="preview-section">
-          <button class="preview-toggle" @tap="showPreview = !showPreview">{{ showPreview ? '收起素材预览' : '查看植物素材预览' }}</button>
-          <view v-if="showPreview" class="preview-content">
-            <text class="preview-title">本地植物照片 · 素材预览</text>
-            <view class="preview-grid">
-              <view v-for="photo in previewPhotos" :key="photo.src" class="preview-card" :class="{ 'preview-card--cutout': photo.cutout }">
-                <view class="preview-card__media">
-                  <image :src="photo.src" :aria-label="photo.name" mode="aspectFit" lazy-load />
-                </view>
-                <text class="preview-card__name">{{ photo.name }}</text>
-              </view>
+              <view class="botanical-info"><text class="botanical-name">{{ photo.name }}</text></view>
             </view>
           </view>
         </view>
@@ -108,6 +79,7 @@ import { dayKey } from '../../domain/diary'
 import { openPage } from '../../services/navigation'
 import { plantPreviewPhotos, uiAssets } from '../../config/uiAssets'
 import PlantPhoto from '../../components/PlantPhoto.vue'
+import CareActionButton from '../../components/CareActionButton.vue'
 import EmptyState from '../../components/EmptyState.vue'
 
 const diary = useDiary()
@@ -124,21 +96,9 @@ const previewPhotos = [
 const archived = ref(false)
 const today = ref(dayKey())
 onShow(() => { today.value = dayKey() })
-
 const collection = computed(() => archived.value ? diary.archivedPlants : diary.activePlants)
-const activeCount = computed(() => diary.activePlants.length)
-const archivedCount = computed(() => diary.archivedPlants.length)
 const locations = computed(() => ['', ...new Set(collection.value.map(item => item.location).filter(Boolean))])
 const filtered = computed(() => filterPlants(collection.value, archived.value, search.value, location.value))
-const summaryPhoto = computed(() => collection.value.find(plant => plant.coverImage)?.coverImage || '')
-const openTaskCount = computed(() => diary.openTasks.length)
-const overdueCount = computed(() => diary.openTasks.filter(task => task.dueAt < today.value).length)
-const summarySub = computed(() => {
-  if (archived.value) return '归档后仍可查看养护记录'
-  if (!openTaskCount.value) return '今天没有待处理任务'
-  return overdueCount.value ? openTaskCount.value + ' 项待办 · ' + overdueCount.value + ' 项已逾期' : openTaskCount.value + ' 项待办'
-})
-
 const planStates = computed(() => {
   const states = new Map<string, string>()
   for (const plan of diary.data.plans) {
@@ -160,7 +120,6 @@ const care = computed(() => {
   }
   return summaries
 })
-
 function setArchived(value: boolean) {
   archived.value = value
   location.value = ''
@@ -178,160 +137,76 @@ watch(locations, options => {
 
 <style scoped lang="scss">
 @use '../../styles/tokens' as t;
-
-.plants {
-  --plants-top-bg: linear-gradient(180deg, var(--sprout-bg) 0%, #f9e2d8 44%, var(--sprout-bg) 100%);
-  padding: 0;
-}
-.plants.sprout-theme--dark { --plants-top-bg: linear-gradient(180deg, var(--sprout-bg) 0%, #3a221e 44%, var(--sprout-bg) 100%); }
-.plants-state { padding: t.$space-5; }
-.plants-content { display: flex; flex-direction: column; padding-bottom: 48rpx; padding-bottom: calc(48rpx + env(safe-area-inset-bottom)); }
-
-.plants-top { padding: 20rpx 24rpx 0; background: var(--plants-top-bg); }
-.plants-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; padding: 0 4rpx; }
-.plants-heading__copy { display: flex; flex-direction: column; gap: 8rpx; min-width: 0; }
-.plants-title { color: var(--sprout-text); font-size: 30px; font-weight: 800; line-height: 1.18; letter-spacing: -.02em; }
-.plants-subtitle { color: var(--sprout-secondary); font-size: 12px; line-height: 1.5; }
-.mode-pill {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  margin: 2rpx 0 0;
-  padding: 0 26rpx;
-  border: 1px solid var(--sprout-glass-line);
-  border-radius: t.$button-radius;
-  background: var(--sprout-glass);
-  color: var(--sprout-primary);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: var(--sprout-card-shadow), var(--sprout-highlight);
-}
-.mode-pill::after, .search-clear::after, .view-toggle::after, .preview-toggle::after, .summary-cta::after { border: 0; }
-
-.soft-card {
-  box-sizing: border-box;
-  overflow: hidden;
-  border: 1px solid var(--sprout-glass-line);
-  border-radius: t.$card-radius;
-  background: var(--sprout-glass);
-  box-shadow: var(--sprout-card-shadow), var(--sprout-highlight);
-}
-
-.summary-card { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin-top: 28rpx; padding: 28rpx 30rpx; }
-.summary-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 2rpx; min-width: 0; }
-.summary-label { color: var(--sprout-secondary); font-size: 13px; font-weight: 600; line-height: 1.4; }
-.summary-count { display: flex; align-items: baseline; gap: 8rpx; margin-top: 2rpx; }
-.summary-number { color: var(--sprout-text); font-size: 48px; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
-.summary-unit { color: var(--sprout-secondary); font-size: 15px; font-weight: 600; line-height: 1; }
-.summary-sub { margin-top: 8rpx; color: var(--sprout-secondary); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-.summary-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  margin: 18rpx 0 0;
-  padding: 0 24rpx;
-  border-radius: t.$button-radius;
-  background: linear-gradient(100deg, var(--sprout-primary), var(--sprout-primary-deep));
-  color: var(--sprout-on-primary);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: 0 12rpx 26rpx -16rpx rgba(120, 50, 42, .62);
-}
-.summary-cta:active { transform: scale(.97); opacity: .86; }
-.summary-photo {
-  flex: 0 0 200rpx;
-  width: 200rpx;
-  height: 200rpx;
-  overflow: hidden;
-  border: 6rpx solid rgba(255, 255, 255, .6);
-  border-radius: 50%;
-  background: var(--sprout-surface-soft);
-  box-shadow: 0 16rpx 32rpx -20rpx rgba(120, 50, 42, .45);
-}
-.summary-photo :deep(.photo) { border-radius: 50%; }
-.summary-photo__fallback { display: block; width: 100%; height: 100%; padding: 48rpx; box-sizing: border-box; }
-
-.plants-body { display: flex; flex-direction: column; gap: 24rpx; padding: 28rpx 24rpx 0; }
-
-.plants-search { display: flex; align-items: center; gap: 14rpx; min-height: 96rpx; padding: 0 26rpx; border: 1px solid var(--sprout-border); border-radius: t.$button-radius; background: var(--sprout-surface); box-shadow: var(--sprout-card-shadow); }
-.search-icon { flex: 0 0 34rpx; width: 34rpx; height: 34rpx; opacity: .8; }
-.plants-search input { flex: 1; min-width: 0; min-height: 44px; font-size: 14px; color: var(--sprout-text); }
-.search-clear { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; margin: 0 -12rpx 0 0; padding: 0 12rpx; background: transparent; color: var(--sprout-primary); font-size: 13px; font-weight: 600; line-height: 1; }
-
-.locations-scroll { width: 100%; margin: 0 -24rpx; padding: 0 24rpx; box-sizing: border-box; white-space: nowrap; }
-.locations { display: inline-flex; gap: 14rpx; padding-bottom: 2rpx; }
-.location-chip {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
+.botanical { @include t.forest-garden; }
+.botanical { display: flex; flex-direction: column; gap: 28rpx; min-height: 100vh; padding-bottom: 48rpx; padding-bottom: calc(48rpx + env(safe-area-inset-bottom)); }
+.botanical-heading { position: relative; display: flex; flex-direction: column; align-items: center; padding: 16rpx 76rpx; }
+.botanical-title { color: var(--sprout-primary); font: 29px/1.25 Georgia, serif; letter-spacing: 2px; }
+.botanical-leaves { position: absolute; width: 120rpx; height: 120rpx; left: 0; top: -12rpx; opacity: .28; pointer-events: none; }
+.botanical-add {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: t.$touch;
+  height: t.$touch;
   margin: 0;
-  padding: 0 28rpx;
-  border: 1px solid var(--sprout-border);
-  border-radius: t.$button-radius;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sprout-primary);
+  color: var(--sprout-on-primary);
+  font-size: 22px;
+  line-height: t.$touch;
+}
+.botanical-add::after { border: 0; }
+.botanical-title, .botanical-heading .muted { position: relative; z-index: 1; }
+.botanical-actions { justify-content: space-between; flex-wrap: wrap; }
+.botanical-controls { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.botanical-scroll { border-radius: 999px; background: var(--sprout-surface); }
+.botanical-preview, .preview-content { display: flex; flex-direction: column; gap: 20rpx; }
+.preview-photo { display: block; width: 100%; height: 300rpx; }
+
+.botanical-search { display: flex; align-items: center; gap: 12rpx; min-height: 44px; padding: 0 20rpx; border-radius: 999px; background: var(--sprout-surface); }
+.botanical-search input { min-width: 0; flex: 1; min-height: 44px; }
+.botanical-icon { width: 32rpx; height: 32rpx; flex: none; background: var(--sprout-surface-soft); border-radius: 8rpx; }
+.botanical-scroll { width: 100%; white-space: nowrap; }
+.botanical-filters { display: inline-flex; align-items: center; gap: 16rpx; }
+.botanical-clear, .botanical-chip { min-height: 44px; margin: 0; padding: 0 20rpx; border-radius: 999px; font-size: 14px; color: var(--sprout-text); background: transparent; }
+.botanical-clear::after, .botanical-chip::after { border: 0; }
+.is-selected { background: var(--cal-track); color: var(--cal-ink); font-weight: 700; }
+.collection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32rpx 20rpx; align-items: start; padding-top: 24rpx; }
+.collection--list { grid-template-columns: minmax(0, 1fr); }
+.botanical-card { min-width: 0; display: flex; flex-direction: column; }
+.botanical-card:active { opacity: .8; }
+.botanical-card:nth-child(even) { margin-top: 18rpx; }
+.botanical-media { position: relative; z-index: 1; margin: 0 10rpx; background: var(--sprout-surface-soft); border-radius: 90rpx 24rpx 54rpx 24rpx; overflow: hidden; }
+.botanical-card:nth-child(even) .botanical-media { border-radius: 24rpx 60rpx 24rpx 64rpx; }
+.botanical-placeholder { display: block; width: 32%; height: 100%; position: absolute; top: 0; left: 34%; }
+.botanical-media--empty { aspect-ratio: 1; }
+.botanical-info, .botanical-care-copy { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.botanical-info {
+  gap: 8rpx;
+  margin-top: -28rpx;
+  padding: 42rpx 18rpx 18rpx;
+  border-radius: t.$feature-radius;
   background: var(--sprout-surface);
-  color: var(--sprout-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
 }
-.location-chip--selected { border-color: var(--sprout-primary); background: var(--sprout-primary); color: var(--sprout-on-primary); box-shadow: 0 12rpx 24rpx -16rpx rgba(120, 50, 42, .6); }
-.location-chip:active { opacity: .8; }
-
-.collection-bar { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; min-height: 44px; }
-.collection-count { color: var(--sprout-secondary); font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
-.view-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: 0 4rpx; background: transparent; color: var(--sprout-primary); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
-
-.collection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24rpx 18rpx; align-items: start; }
-.collection--list { grid-template-columns: minmax(0, 1fr); gap: 20rpx; }
-
-.plant-card {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 12rpx;
-  border: 1px solid var(--sprout-glass-line);
-  border-radius: t.$card-radius;
-  background: var(--sprout-glass);
-  box-shadow: var(--sprout-card-shadow), var(--sprout-highlight);
-  transition: opacity t.$motion-press ease, transform t.$motion-press ease;
+.botanical-card--cutout .botanical-media {
+  overflow: visible;
+  background: transparent;
 }
-.plant-card:active { opacity: .82; transform: scale(.985); }
-.plant-card__media { width: 100%; overflow: hidden; border-radius: 36rpx; background: var(--sprout-surface-soft); }
-.plant-card__media :deep(.photo) { border-radius: 36rpx; }
-.plant-card__placeholder { display: block; width: 100%; aspect-ratio: 1 / 1; padding: 28%; box-sizing: border-box; }
-.plant-card__info { display: flex; flex-direction: column; gap: 6rpx; min-width: 0; padding: 16rpx 8rpx 6rpx; }
-.plant-card__name { color: var(--sprout-text); font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
-.plant-card__latin { color: var(--sprout-secondary); font-family: Georgia, "Times New Roman", serif; font-size: 12px; font-style: italic; line-height: 1.4; overflow-wrap: anywhere; }
-.plant-card__care { display: flex; flex-direction: column; gap: 4rpx; margin-top: 4rpx; }
-.plant-card__task-line { display: flex; align-items: center; gap: 8rpx; min-width: 0; }
-.plant-card__dot { flex: 0 0 10rpx; width: 10rpx; height: 10rpx; border-radius: 50%; background: var(--sprout-accent); }
-.plant-card__dot--late { background: var(--sprout-warning); }
-.plant-card__task { color: var(--sprout-secondary); font-size: 12px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
-.plant-card__status { color: var(--sprout-muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
-.plant-card__status--late { color: var(--sprout-warning); font-weight: 700; }
+.botanical-card--cutout .preview-photo {
+  transform: translateY(-20rpx);
+}
+.botanical-card--cutout .botanical-info { margin-top: -52rpx; padding-top: 46rpx; }
+.botanical-name { font-weight: 700; }
+.botanical-care { display: flex; align-items: flex-start; gap: 8rpx; color: var(--sprout-secondary); font-size: 13px; }
+.collection--list .botanical-card { display: flex; flex-direction: row; align-items: center; margin-top: 0; background: var(--sprout-surface); border-radius: t.$feature-radius; }
+.collection--list .botanical-info { margin: 0; padding: 16rpx; }
+.collection--list .botanical-media { width: 160rpx; flex: none; border-radius: 24rpx; }
 
-.collection--list .plant-card { flex-direction: row; align-items: center; gap: 20rpx; padding: 14rpx; }
-.collection--list .plant-card__media { flex: 0 0 184rpx; width: 184rpx; }
-.collection--list .plant-card__info { flex: 1; padding: 4rpx 6rpx 4rpx 0; }
-
-.preview-section { display: flex; flex-direction: column; gap: 18rpx; margin-top: 10rpx; padding-top: 28rpx; border-top: 1px solid var(--sprout-border); }
-.preview-toggle { display: inline-flex; align-self: flex-start; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: 0 4rpx; background: transparent; color: var(--sprout-secondary); font-size: 12px; font-weight: 600; line-height: 1; }
-.preview-content { display: flex; flex-direction: column; gap: 18rpx; }
-.preview-title { color: var(--sprout-secondary); font-size: 12px; line-height: 1.4; }
-.preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20rpx 16rpx; }
-.preview-card { display: flex; flex-direction: column; gap: 8rpx; min-width: 0; }
-.preview-card__media { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 28rpx; background: var(--sprout-surface-soft); }
-.preview-card__media image { display: block; width: 100%; height: 100%; }
-.preview-card__name { color: var(--sprout-secondary); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
-.preview-card--cutout .preview-card__media { background: transparent; }
+.botanical-title, .botanical-heading > .muted, .botanical-actions > .muted, .preview-content > .muted {
+  color: var(--cal-paper);
+  text-shadow: 0 1px 3px var(--cal-ink);
+}
+.botanical-add { background: var(--cal-paper); color: var(--cal-ink); }
 </style>

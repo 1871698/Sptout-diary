@@ -1,1 +1,1 @@
-{"description":"一盆四季微信云开发","miniprogramRoot":"dist/build/mp-weixin/","cloudfunctionRoot":"cloudfunctions/","compileType":"miniprogram","appid":"touristappid","projectname":"一盆四季","setting":{"urlCheck":true}}
+{"description":"芽记微信云开发","miniprogramRoot":"dist/build/mp-weixin/","cloudfunctionRoot":"cloudfunctions/","compileType":"miniprogram","appid":"touristappid","projectname":"sprout-diary","setting":{"urlCheck":true}}

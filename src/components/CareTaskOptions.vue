@@ -47,7 +47,7 @@ async function postpone(event: { detail: { value: string } }) {
   right: 40rpx;
   bottom: calc(24rpx + env(safe-area-inset-bottom));
   border: 1px solid var(--sprout-border);
-  box-shadow: 0 8px 30px rgba(32, 18, 15, .2);
+  box-shadow: 0 8px 30px rgba(20, 31, 24, .2);
 }
 .postpone-picker { min-height: 44px; }
 </style>

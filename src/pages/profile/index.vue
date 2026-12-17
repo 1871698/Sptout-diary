@@ -47,7 +47,7 @@
           <view v-if="item.id === 'theme'" class="setting-row">
             <image class="setting-icon" :src="item.icon" mode="aspectFit" />
             <text class="setting-label">{{ item.label }}</text>
-            <switch :checked="diary.data.dark" :disabled="!ready || diary.saving" color="#AD443D" aria-label="深色主题" @change="changeTheme" />
+            <switch :checked="diary.data.dark" :disabled="!ready || diary.saving" color="#315C46" aria-label="深色主题" @change="changeTheme" />
           </view>
           <button v-else class="setting-row setting-button" :aria-expanded="expanded === item.id" @tap="expanded = expanded === item.id ? '' : item.id">
             <image class="setting-icon" :src="item.icon" mode="aspectFit" />
@@ -97,8 +97,8 @@ onShow(() => { today.value = dayKey() })
 const ready = computed(() => !diary.initialLoading && !diary.loadError)
 const plants = computed(() => diary.data.plants.filter(plant => !plant.deletedAt))
 const features = [
-  { title: '养护记录', description: '回顾每一次照料', image: '/static/assets/plants/other/watering-can.png', growth: false },
-  { title: '成长相册', description: '收藏生长的瞬间', image: '/static/assets/plants/other/growth-diary.jpg', growth: true },
+  { title: '养护记录', description: '回顾每一次照料', image: '/static/assets/plants/other/浇水壶.jpg', growth: false },
+  { title: '成长相册', description: '收藏生长的瞬间', image: '/static/assets/plants/other/成长记录.jpg', growth: true },
 ]
 const settings = [
   { id: 'reminder', label: '养护提醒', icon: icons.calendar },
@@ -149,14 +149,14 @@ function backup() {
 @use '../../styles/tokens' as t;
 
 .profile { display: flex; flex-direction: column; gap: 28rpx; padding: 32rpx; }
-.profile:not(.sprout-theme--dark) { background: var(--sprout-bg); }
+.profile:not(.sprout-theme--dark) { background: #e4ebdf; --sprout-surface: #f7f5ed; --sprout-border: #d6e1d3; }
 .profile-heading, .identity-copy, .stat, .group, .feature, .detail, .brand { display: flex; flex-direction: column; }
 .profile-heading, .brand { align-items: center; text-align: center; gap: 6rpx; }
 .profile-title { font: 29px/1.25 Georgia, serif; letter-spacing: 2px; color: var(--sprout-primary); }
-.identity { position: relative; border-radius: t.$feature-radius; overflow: hidden; padding: 32rpx; background: linear-gradient(135deg, #6a2b25, #b34a3f 58%, #d47465); color: #fff7f1; }
+.identity { position: relative; border-radius: t.$feature-radius; overflow: hidden; padding: 32rpx; background: #315c46; color: #f7f5ed; }
 .identity-header { position: relative; display: flex; align-items: center; gap: 20rpx; }
 .identity-leaves { position: absolute; width: 210rpx; height: 210rpx; right: -15rpx; top: -40rpx; opacity: .24; }
-.avatar { width: 104rpx; height: 104rpx; border-radius: 50%; display: grid; place-items: center; background: #f7e9e2; }
+.avatar { width: 104rpx; height: 104rpx; border-radius: 50%; display: grid; place-items: center; background: #e4ebdf; }
 .avatar image { width: 52rpx; height: 52rpx; }
 .identity-copy { align-items: flex-start; gap: 8rpx; }
 .identity-name { font-size: 17px; font-weight: 700; }
@@ -180,7 +180,7 @@ function backup() {
 .setting-button { width: 100%; margin: 0; padding: 0; background: transparent; color: inherit; text-align: left; font-size: inherit; }
 .setting-button::after { border: 0; }
 .setting-label { flex: 1; font-size: 15px; }
-.setting-icon { box-sizing: border-box; flex: none; width: 64rpx; height: 64rpx; padding: 16rpx; border-radius: 16rpx; background: var(--sprout-surface-soft); }
+.setting-icon { box-sizing: border-box; flex: none; width: 64rpx; height: 64rpx; padding: 16rpx; border-radius: 16rpx; background: #e4ebdf; }
 .detail { gap: 12rpx; padding: 0 0 20rpx; }
 .brand { font-size: 12px; }
 </style>

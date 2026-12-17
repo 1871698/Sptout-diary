@@ -207,21 +207,21 @@ function choosePlant(page: string, plants: Plant[], offset: number) {
 @use "../../styles/tokens" as t;
 
 .calendar-page {
-  @include t.season-palette;
+  @include t.forest-palette;
   min-height: 100vh;
   box-sizing: border-box;
   padding: 0 32rpx 32rpx;
   color: var(--cal-paper);
-  background: var(--season-background);
+  background: var(--forest-background);
   background-attachment: fixed;
 }
 .calendar-title { text-align: center; font-size: 56rpx; font-weight: 750; line-height: 1.2; margin-bottom: 48rpx; }
 .view-tabs { display: flex; gap: 14rpx; margin-bottom: 29rpx; }
 .pill, .icon-button, .date-cell, .summary { padding: 0; margin: 0; color: inherit; background: transparent; line-height: 1; }
 .pill::after, .icon-button::after, .date-cell::after, .summary::after { border: 0; }
-.pill { display: flex; align-items: center; justify-content: center; min-height: 80rpx; padding: 0 30rpx; border: 1px solid rgba(255, 247, 241, .32); border-radius: 999px; font-size: 28rpx; }
+.pill { display: flex; align-items: center; justify-content: center; min-height: 80rpx; padding: 0 30rpx; border: 1px solid #b9cfaa; border-radius: 999px; font-size: 28rpx; }
 .pill.active { color: var(--cal-ink); background: var(--cal-paper); }
-.frame { border: 1px solid rgba(255, 247, 241, .28); border-radius: 62rpx; padding: 0 14rpx 14rpx; margin-bottom: 29rpx; }
+.frame { border: 1px solid #b9cfaa; border-radius: 62rpx; padding: 0 14rpx 14rpx; margin-bottom: 29rpx; }
 .frame-heading { min-height: 151rpx; display: flex; align-items: center; padding: 0 28rpx; font-size: 42rpx; font-weight: 700; }
 .icon-button { width: 48rpx; min-height: 80rpx; font-size: 47rpx; display: flex; justify-content: center; align-items: center; }
 .icon-button.end { margin-left: auto; width: 76rpx; }
@@ -231,13 +231,13 @@ function choosePlant(page: string, plants: Plant[], offset: number) {
 .date-cell { width: 100%; min-width: 0; height: 72rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; font-weight: 650; }
 .date-track { display: flex; position: relative; flex-direction: column; align-items: center; justify-content: center; }
 .date-number { width: 65rpx; height: 65rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-.today .date-number { border: 1px solid var(--cal-ink); }
-.adjacent { color: #a88d84; }
+.today .date-number { border: 1px solid #54745a; }
+.adjacent { color: #637d68; }
 .selected .date-number { color: var(--cal-paper); background: var(--cal-ink); }
 .date-dot { position: absolute; bottom: 0; width: 8rpx; height: 8rpx; border-radius: 50%; }
-.date-dot.planned { background: var(--sprout-success); }
-.date-dot.recorded { background: var(--sprout-primary); }
-.date-dot.planned.recorded { width: 15rpx; background: linear-gradient(90deg, var(--sprout-success) 50%, var(--sprout-primary) 50%); }
+.date-dot.planned { background: #52745b; }
+.date-dot.recorded { background: #a16b30; }
+.date-dot.planned.recorded { width: 15rpx; background: linear-gradient(90deg, #52745b 50%, #a16b30 50%); }
 .week-board { padding-bottom: 29rpx; }
 .week-board .date-cell { height: 153rpx; }
 .week-board .date-track { background: var(--cal-track); width: 75rpx; height: 153rpx; border-radius: 999px; justify-content: flex-end; padding-bottom: 12rpx; box-sizing: border-box; }
@@ -253,10 +253,10 @@ function choosePlant(page: string, plants: Plant[], offset: number) {
 .summary-copy { box-sizing: border-box; width: 40%; padding: 20rpx 10rpx 18rpx 34rpx; display: flex; flex-direction: column; gap: 14rpx; font-size: 25rpx; line-height: 1.1; }
 .summary-number { font-size: 94rpx; font-weight: 700; }
 .photo-stack { flex: 1; position: relative; overflow: hidden; border-radius: 47rpx; }
-.stack-photo { position: absolute; inset: 0 0 0 auto; background: var(--sprout-surface-soft); overflow: hidden; border-radius: 47rpx; }
+.stack-photo { position: absolute; inset: 0 0 0 auto; background: #a9bda5; overflow: hidden; border-radius: 47rpx; }
 .stack-photo :deep(.photo--thumbnail) { width: 100%; height: 100%; }
 .placeholder { display: block; width: 48rpx; height: 48rpx; margin: 70rpx auto; }
-.photo-count { position: absolute; inset: 0 0 0 62%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(58, 25, 21, .68); border-radius: 44rpx; color: #fff; font-size: 48rpx; font-weight: 700; }
+.photo-count { position: absolute; inset: 0 0 0 62%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(16, 47, 33, .65); border-radius: 44rpx; color: #fff; font-size: 48rpx; font-weight: 700; }
 .plant-caption { font-size: 25rpx; margin-top: 6rpx; }
 .day-panel { background: var(--sprout-bg); color: var(--sprout-text); padding: 25rpx; border-radius: 48rpx; display: flex; flex-direction: column; gap: 20rpx; }
 .detail-label { font-weight: 700; }

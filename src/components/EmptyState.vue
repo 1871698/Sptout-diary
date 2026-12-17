@@ -1,8 +1,7 @@
 <template>
   <view class="empty" :class="'empty--' + state" aria-live="polite">
     <view class="empty__mark" aria-hidden="true">
-      <image v-if="state === 'empty'" class="empty__mark-icon" :src="uiAssets.icons.leaf" mode="aspectFit" />
-      <text v-else>{{ state === 'error' ? '!' : '…' }}</text>
+      <text>{{ state === 'error' ? '!' : state === 'loading' ? '…' : '◇' }}</text>
     </view>
     <text class="empty__title">{{ title }}</text>
     <text v-if="description" class="empty__description">{{ description }}</text>
@@ -11,7 +10,6 @@
 </template>
 
 <script setup lang="ts">
-import { uiAssets } from '../config/uiAssets'
 import CareActionButton from './CareActionButton.vue'
 withDefaults(defineProps<{ title: string; description?: string; actionLabel?: string; state?: 'empty' | 'loading' | 'error' }>(), { state: 'empty' })
 defineEmits<{ action: [] }>()
@@ -26,7 +24,6 @@ defineEmits<{ action: [] }>()
   color: var(--sprout-text); background: var(--sprout-surface-soft);
   font-weight: 700;
 }
-.empty__mark-icon { width: 36rpx; height: 36rpx; }
 .empty--error .empty__mark { color: var(--sprout-error); background: var(--sprout-error-bg); }
 .empty__title { display: block; width: 100%; font-weight: 700; }
 .empty__description { display: block; width: 100%; margin-top: t.$space-1; color: var(--sprout-secondary); }

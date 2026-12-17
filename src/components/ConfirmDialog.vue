@@ -36,7 +36,7 @@ function close() {
 <style scoped lang="scss">
 @use '../styles/tokens' as t;
 .dialog { position: fixed; inset: 0; z-index: 100; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: t.$space-5; padding-bottom: calc(#{t.$space-5} + env(safe-area-inset-bottom)); }
-.dialog__backdrop { position: absolute; inset: 0; background: rgba(32, 18, 15, .48); }
+.dialog__backdrop { position: absolute; inset: 0; background: rgba(20, 31, 24, .48); }
 .dialog__panel { position: relative; box-sizing: border-box; width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; padding: t.$space-6; border-radius: t.$feature-radius; background: var(--sprout-surface); }
 .dialog__title, .dialog__copy, .dialog__error { display: block; }
 .dialog__title { font-size: 18px; font-weight: 700; }
