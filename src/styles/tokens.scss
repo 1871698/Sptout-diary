@@ -1,0 +1,93 @@
+// 一盆四季 Design Tokens
+// 暖季软卡片方向：参考「绒语集」的柔软卡片、照片主视觉与胶囊操作，
+// 以陶土珊瑚、奶油纸色和植物绿组成新品牌色。
+
+$space-1: 8rpx;
+$space-2: 16rpx;
+$space-3: 24rpx;
+$space-4: 32rpx;
+$space-5: 40rpx;
+$space-6: 48rpx;
+$space-8: 64rpx;
+$card-radius: 48rpx;
+$feature-radius: 56rpx;
+$button-radius: 999rpx;
+$field-radius: 28rpx;
+$photo-radius: 32rpx;
+$touch: 44px;
+$type-caption: 13px;
+$type-body: 16px;
+$type-section: 19px;
+$type-page: 27px;
+$motion-press: 160ms;
+
+@mixin light {
+  --sprout-primary: #ad443d;
+  --sprout-primary-deep: #96392f;
+  --sprout-on-primary: #ffffff;
+  --sprout-primary-soft: #f8e5de;
+  --sprout-accent: #a7bda6;
+  --sprout-butter: #f3dfac;
+  --sprout-butter-ink: #6d4b1f;
+  --sprout-bg: #fbf4ef;
+  --sprout-surface: #fffdfb;
+  --sprout-surface-soft: #f7e9e2;
+  --sprout-card-shadow: 0 3rpx 10rpx rgba(120, 50, 42, .05), 0 18rpx 40rpx -28rpx rgba(120, 50, 42, .35);
+  --sprout-float-shadow: 0 20rpx 48rpx -24rpx rgba(173, 68, 61, .38);
+  --sprout-highlight: inset 0 1rpx 0 rgba(255, 255, 255, .85);
+  --sprout-text: #2f2524;
+  --sprout-secondary: #6f5f60;
+  --sprout-muted: #756566;
+  --sprout-border: #ecd9d1;
+  --sprout-border-strong: #e0c5ba;
+  --sprout-glass: rgba(255, 253, 251, .9);
+  --sprout-glass-line: rgba(255, 255, 255, .9);
+  --sprout-hero-scrim: linear-gradient(180deg, rgba(38, 20, 18, .3) 0%, rgba(38, 20, 18, .02) 38%, rgba(38, 20, 18, .68) 100%);
+  --sprout-success-bg: #e8f3ec;
+  --sprout-success: #356b54;
+  --sprout-warning-bg: #f7e4cd;
+  --sprout-warning: #8a4b2c;
+  --sprout-error-bg: #f8e2dd;
+  --sprout-error: #a53a34;
+  --sprout-disabled-bg: #f1e5e0;
+  --sprout-disabled: #968582;
+}
+
+@mixin dark {
+  --sprout-primary: #f0a39a;
+  --sprout-primary-deep: #e08f84;
+  --sprout-on-primary: #35110f;
+  --sprout-primary-soft: #4a2b27;
+  --sprout-accent: #8fbfa1;
+  --sprout-butter: #5a4426;
+  --sprout-butter-ink: #f5daa0;
+  --sprout-bg: #1c1515;
+  --sprout-surface: #281f1f;
+  --sprout-surface-soft: #332626;
+  --sprout-card-shadow: 0 4rpx 12rpx rgba(0, 0, 0, .2), 0 20rpx 44rpx -28rpx rgba(0, 0, 0, .7);
+  --sprout-float-shadow: 0 24rpx 52rpx -24rpx rgba(0, 0, 0, .7);
+  --sprout-highlight: inset 0 1rpx 0 rgba(255, 255, 255, .06);
+  --sprout-text: #f7eee8;
+  --sprout-secondary: #cbbab8;
+  --sprout-muted: #a89493;
+  --sprout-border: #4a3835;
+  --sprout-border-strong: #5d4642;
+  --sprout-glass: rgba(40, 31, 31, .92);
+  --sprout-glass-line: rgba(255, 255, 255, .1);
+  --sprout-hero-scrim: linear-gradient(180deg, rgba(10, 5, 4, .4) 0%, rgba(10, 5, 4, .08) 38%, rgba(10, 5, 4, .74) 100%);
+  --sprout-success-bg: #253a2f;
+  --sprout-success: #a9d9b8;
+  --sprout-warning-bg: #453222;
+  --sprout-warning: #f0ca9b;
+  --sprout-error-bg: #442523;
+  --sprout-error: #ffc2b9;
+  --sprout-disabled-bg: #3a2d2b;
+  --sprout-disabled: #ad9b98;
+}
+
+@mixin season-palette {
+  --cal-ink: #3a2421;
+  --cal-paper: #fff7f1;
+  --cal-track: #efd3c7;
+  --season-background: linear-gradient(160deg, #672c25, #9d453b 54%, #c87766 86%, #a9493c);
+}

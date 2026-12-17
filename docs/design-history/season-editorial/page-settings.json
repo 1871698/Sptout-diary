@@ -1,0 +1,17 @@
+{
+  "screens": {
+    "today.html": {
+      "original": {
+        "kind": "miniprogram",
+        "size": "375x812"
+      }
+    },
+    "plants.html": {
+      "original": {
+        "kind": "miniprogram",
+        "size": "375x812"
+      }
+    }
+  },
+  "format": "dsh-design-studio/page-settings@1"
+}
